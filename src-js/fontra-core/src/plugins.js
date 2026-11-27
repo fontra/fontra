@@ -61,7 +61,7 @@ async function fetchPluginInfo(pluginPath) {
   return { pluginInfo };
 }
 
-export async function loadPlugins(pluginType, pluginOwner) {
+export async function loadPlugins(pluginType, pluginOwner, internals) {
   for (const { address, types } of applicationSettings.plugins) {
     if (!types.includes(pluginType)) {
       continue;
@@ -102,7 +102,7 @@ export async function loadPlugins(pluginType, pluginOwner) {
     }
 
     try {
-      module[functionName](pluginOwner, pluginPath);
+      module[functionName](pluginOwner, pluginPath, internals);
     } catch (e) {
       console.error(
         `Error occured when running (${pluginInfo.name || address}) plugin.`
