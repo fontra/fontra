@@ -199,6 +199,11 @@ export class DiscreteVariationModel {
     }
     return { discreteLocation, location };
   }
+
+  normalizeLocation(location) {
+    // Return the non-discrete location normalized
+    return normalizeLocation(location, this._continuousAxes);
+  }
 }
 
 class BrokenVariationModel {
