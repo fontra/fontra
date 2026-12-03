@@ -281,6 +281,14 @@ export class VariableGlyphController {
     return this._deltas;
   }
 
+  async getDeltasAsync() {
+    const glyphDependencies = await getGlyphAndDependenciesShallow(
+      this.name,
+      this._getGlyphFunc
+    );
+    return this.getDeltas(glyphDependencies);
+  }
+
   get sourceInterpolationStatus() {
     if (this._sourceInterpolationStatus === undefined) {
       this._sourceInterpolationStatus = this._computeSourceInterpolationStatus();
