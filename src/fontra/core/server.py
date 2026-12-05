@@ -3,6 +3,7 @@ from __future__ import annotations
 import errno
 import json
 import logging
+import pathlib
 import socket
 import sys
 import traceback
@@ -282,9 +283,17 @@ class FontraServer:
         if ifModSince is not None and ifModSince >= self.startupTime:
             raise web.HTTPNotModified()
 
-        resourcePath = contentRoot.joinpath(*path.split("/")).resolve()
-        if not resourcePath.is_relative_to(contentRoot):
+        parts = path.split("/")
+        if ".." in parts:
             raise web.HTTPNotFound()
+
+        resourcePath = contentRoot.joinpath(*parts)
+        if isinstance(resourcePath, pathlib.Path) and isinstance(
+            contentRoot, pathlib.Path
+        ):
+            resourcePath = resourcePath.resolve()
+            if not resourcePath.is_relative_to(contentRoot):
+                raise web.HTTPNotFound()
 
         try:
             data = resourcePath.read_bytes()
