@@ -282,7 +282,9 @@ class FontraServer:
         if ifModSince is not None and ifModSince >= self.startupTime:
             raise web.HTTPNotModified()
 
-        resourcePath = contentRoot.joinpath(*path.split("/"))
+        resourcePath = contentRoot.joinpath(*path.split("/")).resolve()
+        if not resourcePath.is_relative_to(contentRoot):
+            raise web.HTTPNotFound()
 
         try:
             data = resourcePath.read_bytes()
