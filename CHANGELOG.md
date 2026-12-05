@@ -9,6 +9,7 @@
 
 ### Improvements
 
+- [fontra pak/windows] Fix browser focusing issue on Windows. Contributed by Adrien Alais. [fontra-pak PR 324](https://github.com/fontra/fontra-pak/pull/324)
 - [fontra pak/windows/linux] Speed up opening fonts when Fontra Pak is already running. Contributed by Adrien Alais. [fontra-pak PR 322](https://github.com/fontra/fontra-pak/pull/322)
 - [fontra pak] Prevent confusing errors when unrecognized file types are dropped onto the drop area. Contributed by Adrien Alais. [fontra-pak PR 318](https://github.com/fontra/fontra-pak/pull/318)
 - [fontra pak] Miscellaneous visual and coding improvements, contributed by Adrien Alais. [fontra-pak PR 312](https://github.com/fontra/fontra-pak/pull/312)
