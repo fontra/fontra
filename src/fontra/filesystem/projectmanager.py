@@ -129,12 +129,10 @@ class FileSystemProjectManager:
                 projectPath = "/" / projectPath
         else:
             projectPath = self.rootPath.joinpath(*path.split("/")).resolve()
+            if not projectPath.is_relative_to(self.rootPath):
+                return None
 
-        if (
-            projectPath.suffix.lower() in fileExtensions
-            and projectPath.is_relative_to(self.rootPath)
-            and projectPath.exists()
-        ):
+        if projectPath.suffix.lower() in fileExtensions and projectPath.exists():
             return projectPath
 
         return None
