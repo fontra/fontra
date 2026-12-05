@@ -128,10 +128,15 @@ class FileSystemProjectManager:
             if not projectPath.is_absolute():
                 projectPath = "/" / projectPath
         else:
-            projectPath = self.rootPath.joinpath(*path.split("/"))
+            projectPath = self.rootPath.joinpath(*path.split("/")).resolve()
 
-        if projectPath.suffix.lower() in fileExtensions and projectPath.exists():
+        if (
+            projectPath.suffix.lower() in fileExtensions
+            and projectPath.is_relative_to(self.rootPath)
+            and projectPath.exists()
+        ):
             return projectPath
+
         return None
 
     async def getProjectList(self, token: str) -> list[str]:
