@@ -346,6 +346,9 @@ class FontHandler:
         if not hasattr(self.backend, "putBackgroundImage"):
             logger.warning("Backend doesn't support writing of background images")
             return
+        if self.readOnly:
+            logger.warning("Skip writing background image: read-only")
+            return
         await self.backend.putBackgroundImage(
             imageIdentifier,
             ImageData(type=data["type"], data=base64.b64decode(data["data"])),
