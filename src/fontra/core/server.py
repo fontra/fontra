@@ -49,8 +49,8 @@ class FontraServer:
     versionToken: Optional[str] = None
     cookieMaxAge: int = 7 * 24 * 60 * 60
     allowedFileExtensions: frozenset[str] = frozenset(mimeTypes.keys())
-    contentRoot: Traversable | None = None
-    pluginsDirectory: Traversable | None = None
+    contentRoot: pathlib.Path | None = None
+    pluginsDirectory: pathlib.Path | None = None
 
     def setup(self) -> None:
         self.startupTime = datetime.now(timezone.utc).replace(microsecond=0)
@@ -81,7 +81,7 @@ class FontraServer:
                     "/plugins/{path:.*}",
                     partial(
                         self.staticContentHandler,
-                        contentRoot=self.pluginsDirectory,
+                        contentRoot=self.pluginsDirectory.resolve(),
                         pathPrefix="/plugins",
                     ),
                 )
@@ -94,7 +94,7 @@ class FontraServer:
                 else getPackageResourcePath("fontra.client")
             )
             if self.contentRoot is None
-            else self.contentRoot
+            else self.contentRoot.resolve()
         )
 
         routes.append(
