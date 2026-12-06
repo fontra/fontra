@@ -2388,7 +2388,7 @@ def unpackGuidelines(guidelines, lib):
             name=g.get("name"),
             x=g.get("x", 0),
             y=g.get("y", 0),
-            angle=g.get("angle", 0),
+            angle=g.get("angle", 90 if "y" not in g else 0),
             locked=(
                 lib.get(RF_GUIDELINE_LOCK_LIB_PREFIX + g["identifier"], False)
                 if "identifier" in g

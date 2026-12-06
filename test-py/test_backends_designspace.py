@@ -18,6 +18,7 @@ from fontra.backends.designspace import (
     UFOFontInfo,
     UFOLayer,
     convertImageData,
+    unpackGuidelines,
 )
 from fontra.backends.null import NullBackend
 from fontra.core.classes import (
@@ -386,6 +387,22 @@ async def test_getGuidelines(writableTestFont):
     #     )
     #     == layer.glyph.guidelines[0]
     # )
+
+
+@pytest.mark.parametrize(
+    "guidelineDict, expected",
+    [
+        ({"x": 120}, Guideline(x=120, angle=90)),
+        ({"y": 500}, Guideline(y=500, angle=0)),
+        ({"x": 120, "y": 300}, Guideline(x=120, y=300, angle=0)),
+        (
+            {"x": 120, "y": 300, "angle": 45},
+            Guideline(x=120, y=300, angle=45),
+        ),
+    ],
+)
+def test_unpackGuidelines_angle_defaults(guidelineDict, expected):
+    assert [expected] == unpackGuidelines([guidelineDict], {})
 
 
 async def test_addGuidelines(writableTestFont):
