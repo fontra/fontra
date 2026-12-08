@@ -250,7 +250,7 @@ export const features = {
   'vrt2': ['Vertical Alternates and Rotation', 'https://learn.microsoft.com/en-us/typography/opentype/spec/features_uz#vrt2'],
   'vrtr': ['Vertical Alternates for Rotation', 'https://learn.microsoft.com/en-us/typography/opentype/spec/features_uz#vrtr'],
   'zero': ['Slashed Zero', 'https://learn.microsoft.com/en-us/typography/opentype/spec/features_uz#zero'],
-}
+};
 
 // prettier-ignore
 export const scripts = {
