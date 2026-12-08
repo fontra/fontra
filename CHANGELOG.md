@@ -9,6 +9,7 @@
 
 ### Improvements
 
+- [fontra pak] Fix dialog display when the main window is minimized. Contributed by Adrien Alais. [fontra-pak PR 329](https://github.com/fontra/fontra-pak/pull/329)
 - [fontra pak] Improve persistence of main window geometry. Contributed by Adrien Alais. [fontra-pak PR 330](https://github.com/fontra/fontra-pak/pull/330)
 - [fontra pak/windows] Fix browser focusing issue on Windows. Contributed by Adrien Alais. [fontra-pak PR 324](https://github.com/fontra/fontra-pak/pull/324)
 - [fontra pak/windows/linux] Speed up opening fonts when Fontra Pak is already running. Contributed by Adrien Alais. [fontra-pak PR 322](https://github.com/fontra/fontra-pak/pull/322)
