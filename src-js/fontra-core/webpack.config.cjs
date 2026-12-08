@@ -29,4 +29,7 @@ module.exports = {
     }),
     new WatchRunPlugin(),
   ],
+  externalsPresets: {
+    node: true,
+  },
 };
