@@ -6,7 +6,7 @@
     "build-shaper-font": "^0.1.9",
     "fflate": "^0.8.3",
     "harfbuzzjs": "^1.6.4",
-    "lib-font": "^3.0.6",
+    "lib-font": "^3.0.4",
     "tsc": "^2.0.4"
   },
   "exports": {
