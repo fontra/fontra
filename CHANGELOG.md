@@ -19,6 +19,7 @@
 
 ### Fixes
 
+- [fontra pak/linux] Fix a bundling issue on Linux, preventing a crash in some environments. Contributed by Tarik Rokhsane. [fontra-pak PR 323](https://github.com/fontra/fontra-pak/pull/323)
 - [fontra pak] Don't show download menu when running as flatpak. Contributed by Adrien Alais. [fontra-pak PR 328](https://github.com/fontra/fontra-pak/pull/328)
 - [fontra pak] Fix dialog display when the main window is minimized. Contributed by Adrien Alais. [fontra-pak PR 329](https://github.com/fontra/fontra-pak/pull/329)
 
