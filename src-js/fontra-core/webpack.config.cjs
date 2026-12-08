@@ -1,5 +1,6 @@
 let CopyPlugin = require("copy-webpack-plugin");
 let path = require("path");
+let webpack = require("webpack");
 
 class WatchRunPlugin {
   apply(compiler) {
@@ -28,5 +29,15 @@ module.exports = {
       ],
     }),
     new WatchRunPlugin(),
+    new webpack.NormalModuleReplacementPlugin(/node:/, (resource) => {
+      const mod = resource.request.replace(/^node:/, "");
+      switch (mod) {
+        case "zlib":
+          resource.request = "zlib";
+          break;
+        default:
+          throw new Error(`Not found ${mod}`);
+      }
+    }),
   ],
 };
