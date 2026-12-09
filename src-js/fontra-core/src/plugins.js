@@ -128,7 +128,12 @@ export async function validatePlugin(pluginPath) {
 export function parsePluginBasePath(address, version = "latest") {
   let baseURL;
 
-  if (address.split("/").length === 2) {
+  // An address that starts with a slash is a path on the current server, and one
+  // with a scheme is a full URL. Only a plain "owner/repo" is a GitHub repository.
+  const isPathOrURL =
+    address.startsWith("/") || /^[a-z][a-z\d+.-]*:\/\//i.test(address);
+
+  if (!isPathOrURL && address.split("/").length === 2) {
     baseURL = `https://cdn.jsdelivr.net/gh/${address}@${version}`;
   } else {
     baseURL = address.endsWith("/") ? address.slice(0, -1) : address;
