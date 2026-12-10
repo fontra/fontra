@@ -770,9 +770,14 @@ export class SceneController {
       this._previousGlyphPosition &&
       glyphPosition
     ) {
+      const advanceFactors = { left: 0, center: 0.5, right: 1 };
+      const advanceFactor =
+        advanceFactors[this.applicationSettings.pinEditingGlyphSide] ?? 0.5;
+
       const previousGlyphCenter =
-        this._previousGlyphPosition.x + this._previousGlyphPosition.xAdvance / 2;
-      const glyphCenter = glyphPosition.x + glyphPosition.xAdvance / 2;
+        this._previousGlyphPosition.x +
+        this._previousGlyphPosition.xAdvance * advanceFactor;
+      const glyphCenter = glyphPosition.x + glyphPosition.xAdvance * advanceFactor;
       originXDelta = glyphCenter - previousGlyphCenter;
       originYDelta = glyphPosition.y - this._previousGlyphPosition.y;
     } else if (
