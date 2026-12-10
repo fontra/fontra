@@ -12,6 +12,7 @@
 
 ### Improvements
 
+- [fontra-pak] Delete temporary export log file when an export is cancelled. Contributed by Adrien Alais. [fontra-pak PR 331](https://github.com/fontra/fontra-pak/pull/331)
 - [plugins] Improve the URL scheme a bit: use plugin URLs with a scheme or local urls starting with a slash as-is; other paths are interpreted as github paths and routed via jsdelivr. [Issue 2847](https://github.com/fontra/fontra/issues/2847), [PR 2857](https://github.com/fontra/fontra/pull/2857)
 - [fontra pak] Improve persistence of main window geometry. Contributed by Adrien Alais. [fontra-pak PR 330](https://github.com/fontra/fontra-pak/pull/330)
 - [fontra pak/windows] Fix browser focusing issue on Windows. Contributed by Adrien Alais. [fontra-pak PR 324](https://github.com/fontra/fontra-pak/pull/324)
