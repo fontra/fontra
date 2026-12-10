@@ -86,6 +86,12 @@ export const strings = {
     "Scale factor",
   "application-settings.editor-behavior.physical-unit-scale-for-text-size-section":
     "Physical unit scale for text size",
+  "application-settings.editor-behavior.pin-editing-glyph-section":
+    "Pin editing glyph during designspace navigation and other layout changes",
+  "application-settings.editor-behavior.pin-editing-glyph-side": "Pin glyph side",
+  "application-settings.editor-behavior.pin-editing-glyph-side-center": "Center",
+  "application-settings.editor-behavior.pin-editing-glyph-side-left": "Left",
+  "application-settings.editor-behavior.pin-editing-glyph-side-right": "Right",
   "application-settings.editor-behavior.rect-select-live-modifier-keys":
     "Usar teclas modificadoras en tiempo real para la selección rectangular",
   "application-settings.editor-behavior.selection-behavior-section":
