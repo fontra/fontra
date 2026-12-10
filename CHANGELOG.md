@@ -4,6 +4,7 @@
 
 ### New features
 
+- [editor] Make pin behavior during layout changes (such as designspace navigation) for the editing glyph customizable. [PR 2856](https://github.com/fontra/fontra/pull/2856)
 - [editor] Add a customizable scale factor for the text size, to users can calibrate the text size to match physical reality. There is a new field for this in the "Editor Behavior" panel (part of the "Fontra" menu). See also [this article](https://graphicore.github.io/varla-varfo/explorations/calibrate/) by Lasse Fister. [Issue 2651](https://github.com/fontra/fontra/issues/2651), [PR 2855](https://github.com/fontra/fontra/pull/2855)
 - [plugins] Plugin `start` functions will get passed a third argument containing selected Fontra modules. [PR 2854](https://github.com/fontra/fontra/pull/2854)
 - [fontra-pak] Add "Open Recent" menu. Contributed by Adrien Alais. [fontra-pak Issue 305](https://github.com/fontra/fontra-pak/issues/305), [fontra-pak PR 319](https://github.com/fontra/fontra-pak/pull/319)
