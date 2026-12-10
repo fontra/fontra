@@ -600,7 +600,7 @@ export class SceneController {
     this.sceneSettingsController.addKeyListener(
       ["featureSettings", "lineHeight"],
       (event) => {
-        this.scrollAdjustBehavior = "pin-glyph-center";
+        this.scrollAdjustBehavior = "pin-glyph";
       },
       true
     );
@@ -766,7 +766,7 @@ export class SceneController {
       const [minXPre, maxXPre] = this._previousTextExtents;
       originXDelta = minX - minXPre;
     } else if (
-      this.scrollAdjustBehavior === "pin-glyph-center" &&
+      this.scrollAdjustBehavior === "pin-glyph" &&
       this._previousGlyphPosition &&
       glyphPosition
     ) {

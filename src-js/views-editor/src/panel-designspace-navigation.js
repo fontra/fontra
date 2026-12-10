@@ -151,7 +151,7 @@ export default class DesignspaceNavigationPanel extends Panel {
         this.accordion,
         () => {
           this.sceneController.scrollAdjustBehavior =
-            this.getScrollAdjustBehavior("pin-glyph-center");
+            this.getScrollAdjustBehavior("pin-glyph");
           this.sceneController.autoViewBox = false;
         }
       );
@@ -262,7 +262,7 @@ export default class DesignspaceNavigationPanel extends Panel {
       "locationChanged",
       scheduleCalls((event) => {
         this.sceneController.scrollAdjustBehavior =
-          this.getScrollAdjustBehavior("pin-glyph-center");
+          this.getScrollAdjustBehavior("pin-glyph");
         this.sceneController.autoViewBox = false;
         this.sceneSettingsController.setItem(
           "glyphLocation",
@@ -366,7 +366,7 @@ export default class DesignspaceNavigationPanel extends Panel {
 
     this.sourcesList.addEventListener("listSelectionChanged", async (event) => {
       this.sceneController.scrollAdjustBehavior =
-        this.getScrollAdjustBehavior("pin-glyph-center");
+        this.getScrollAdjustBehavior("pin-glyph");
       const selectedItem = this.sourcesList.getSelectedItem();
       const sourceIndex = selectedItem?.active ? selectedItem?.sourceIndex : undefined;
 
@@ -795,7 +795,7 @@ export default class DesignspaceNavigationPanel extends Panel {
       sourceController.addKeyListener("active", async (event) => {
         await this.sceneController.editGlyphAndRecordChanges((glyph) => {
           this.sceneController.scrollAdjustBehavior =
-            this.getScrollAdjustBehavior("pin-glyph-center");
+            this.getScrollAdjustBehavior("pin-glyph");
 
           if (
             !event.newValue &&
@@ -1020,7 +1020,7 @@ export default class DesignspaceNavigationPanel extends Panel {
     const glyphController = await this.sceneModel.getSelectedVariableGlyphController();
     if (!glyphController) {
       this.sceneController.scrollAdjustBehavior =
-        this.getScrollAdjustBehavior("pin-glyph-center");
+        this.getScrollAdjustBehavior("pin-glyph");
 
       const defaultLocation =
         this.fontController.fontSourcesInstancer.defaultSourceLocation;
@@ -1073,7 +1073,7 @@ export default class DesignspaceNavigationPanel extends Panel {
         const newSourceIdentifier = sourceIdentifiers[newIndex];
 
         this.sceneController.scrollAdjustBehavior =
-          this.getScrollAdjustBehavior("pin-glyph-center");
+          this.getScrollAdjustBehavior("pin-glyph");
 
         this.sceneSettings.fontLocationSourceMapped =
           this.fontController.sources[newSourceIdentifier].location;
