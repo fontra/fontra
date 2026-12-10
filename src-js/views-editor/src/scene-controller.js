@@ -100,6 +100,7 @@ export class SceneController {
     visualizationLayersSettings
   ) {
     this.canvasController = canvasController;
+    this.applicationSettingsController = applicationSettingsController;
     this.applicationSettings = applicationSettingsController.model;
     this.fontController = fontController;
     this.autoViewBox = true;
@@ -242,16 +243,9 @@ export class SceneController {
       "viewBox",
       (event) => {
         if (event.newValue && !event.senderInfo?.sentFromTextSize) {
-          this.fontController.ensureInitialized.then(() => {
-            this.sceneSettingsController.setItem(
-              "textSize",
-              round(
-                this.canvasController.magnification * this.fontController.unitsPerEm,
-                1
-              ),
-              { sentFromViewBox: true }
-            );
-          });
+          this.fontController.ensureInitialized.then(() =>
+            this.updateTextSizeFromMagnification()
+          );
         }
 
         if (event.senderInfo?.senderID === this) {
@@ -273,6 +267,10 @@ export class SceneController {
       true
     );
 
+    this.applicationSettingsController.addKeyListener("physicalUnitScale", (event) =>
+      this.updateTextSizeFromMagnification()
+    );
+
     this.canvasController.canvas.addEventListener("viewBoxChanged", (event) => {
       if (event.detail === "canvas-size") {
         this.setAutoViewBox();
@@ -292,7 +290,9 @@ export class SceneController {
       }
 
       const magnification = event.newValue / this.fontController.unitsPerEm;
-      const scaleFactor = magnification / this.canvasController.magnification;
+      const scaleFactor =
+        (this.applicationSettings.physicalUnitScale * magnification) /
+        this.canvasController.magnification;
       const viewBox = this.canvasController.getViewBox();
       const viewBoxCenter = rectCenter(viewBox);
       const newViewBox = rectScaleAroundCenter(viewBox, 1 / scaleFactor, viewBoxCenter);
@@ -331,6 +331,18 @@ export class SceneController {
 
     this.fontController.addChangeListener({ unitsPerEm: null }, (change) =>
       this.setCanvasMagnificationLimits()
+    );
+  }
+
+  updateTextSizeFromMagnification() {
+    this.sceneSettingsController.setItem(
+      "textSize",
+      round(
+        (this.canvasController.magnification * this.fontController.unitsPerEm) /
+          this.applicationSettings.physicalUnitScale,
+        1
+      ),
+      { sentFromViewBox: true }
     );
   }
 

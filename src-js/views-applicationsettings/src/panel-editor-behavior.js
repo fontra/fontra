@@ -3,7 +3,10 @@ import * as html from "@fontra/core/html-utils.js";
 import { addStyleSheet } from "@fontra/core/html-utils.js";
 import { MultiPanelBasePanel } from "@fontra/core/multi-panel.js";
 import { labeledCheckbox, labeledTextInput } from "@fontra/core/ui-utils.js";
-import { UnsignedIntegerFormatter } from "@fontra/core/formatters.js";
+import {
+  PositiveNumberFormatter,
+  UnsignedIntegerFormatter,
+} from "@fontra/core/formatters.js";
 import { translate } from "@fontra/core/localization.js";
 
 addStyleSheet(`
@@ -80,6 +83,23 @@ export class EditorBehaviorPanel extends MultiPanelBasePanel {
         applicationSettingsController,
         "rectSelectLiveModifierKeys",
         {}
+      ),
+      html.span({ class: "section-header" }, [
+        translate(
+          "application-settings.editor-behavior.physical-unit-scale-for-text-size-section"
+        ),
+      ]),
+      ...labeledTextInput(
+        translate(
+          "application-settings.editor-behavior.physical-unit-scale-for-text-size"
+        ),
+        applicationSettingsController,
+        "physicalUnitScale",
+        {
+          formatter: PositiveNumberFormatter,
+          continuous: false,
+          type: "number",
+        }
       )
     );
 
