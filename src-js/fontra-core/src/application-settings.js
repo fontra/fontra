@@ -13,6 +13,7 @@ export const applicationSettingsController = new ObservableController({
   arrowKeyNudgeValueShift: 10,
   arrowKeyNudgeValueShiftControl: 100,
   plugins: [],
+  physicalUnitScale: 1.0, // This scaling value calibrates the "Size" field of "Text layout options"
 });
 
 export const applicationSettings = applicationSettingsController.model;
