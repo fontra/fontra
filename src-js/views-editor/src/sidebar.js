@@ -42,7 +42,7 @@ export class Sidebar {
         {
           "class": "sidebar-tab",
           "data-sidebarName": panelElement.identifier,
-          "title": translate("sidebar." + panelElement.identifier),
+          "title": panelElement.name ?? translate("sidebar." + panelElement.identifier),
         },
         [html.createDomElement("inline-svg", { src: panelElement.iconPath })]
       )
