@@ -86,6 +86,7 @@ import {
 import { MIN_SIDEBAR_WIDTH, Sidebar } from "./sidebar.js";
 import {
   allGlyphsCleanVisualizationLayerDefinition,
+  registerVisualizationLayerDefinition,
   visualizationLayerDefinitions,
 } from "./visualization-layer-definitions.js";
 import { VisualizationContext, VisualizationLayers } from "./visualization-layers.js";
@@ -666,27 +667,47 @@ export class EditorController extends ViewController {
       (event) => this.enterCleanViewAndHandTool(event)
     );
 
-    {
-      const topic = "0060-action-topics.glyph-editor-appearance";
+    for (const layerDef of this.visualizationLayers.definitions) {
+      this._registerActionForVisualizationLayer(layerDef);
+    }
+  }
 
-      const layers = this.visualizationLayers.definitions.filter(
-        (layer) => layer.userSwitchable
+  registerVisualizationLayerDefinition(layerDef) {
+    registerVisualizationLayerDefinition(layerDef);
+
+    let onOff = true;
+
+    if (layerDef.userSwitchable) {
+      this.visualizationLayersSettings.synchronizeItemWithLocalStorage(
+        layerDef.identifier,
+        !!layerDef.defaultOn
       );
 
-      for (const layerDef of layers) {
-        registerAction(
-          `actions.glyph-editor-appearance.${layerDef.identifier}`,
-          {
-            topic,
-            titleKey: layerDef.name,
-          },
-          () => {
-            this.visualizationLayersSettings.model[layerDef.identifier] =
-              !this.visualizationLayersSettings.model[layerDef.identifier];
-          }
-        );
-      }
+      onOff = this.visualizationLayersSettings.model[layerDef.identifier];
+
+      this._registerActionForVisualizationLayer(layerDef);
     }
+
+    this.visualizationLayers.toggle(layerDef.identifier, onOff);
+    this.visualizationLayers.requestUpdate();
+  }
+
+  _registerActionForVisualizationLayer(layerDef) {
+    if (!layerDef.userSwitchable) {
+      return;
+    }
+
+    registerAction(
+      `actions.glyph-editor-appearance.${layerDef.identifier}`,
+      {
+        topic: "0060-action-topics.glyph-editor-appearance",
+        titleKey: layerDef.name,
+      },
+      () => {
+        this.visualizationLayersSettings.model[layerDef.identifier] =
+          !this.visualizationLayersSettings.model[layerDef.identifier];
+      }
+    );
   }
 
   initActionsAfterStart() {
@@ -774,7 +795,9 @@ export class EditorController extends ViewController {
   }
 
   async initPlugins() {
-    await loadPlugins("editor", this);
+    const coreInternals = await import("@fontra/core/core-internals.js");
+    const editorInternals = await import("./editor-internals.js");
+    await loadPlugins("editor", this, { core: coreInternals, editor: editorInternals });
   }
 
   async updateWithDelay() {
