@@ -593,33 +593,6 @@ export class EditorController extends ViewController {
       );
     }
 
-    {
-      const topic = "0040-action-topics.sidebars";
-
-      const sideBarShortCuts = {
-        "glyph-search": "f",
-        "selection-info": "i",
-      };
-
-      this.sidebars
-        .map((sidebar) => sidebar.panelIdentifiers)
-        .flat()
-        .forEach((panelIdentifier) => {
-          const titleKey = `sidebar.${panelIdentifier}`;
-          const shortKey = sideBarShortCuts[panelIdentifier];
-
-          const defaultShortCuts = shortKey
-            ? [{ baseKey: shortKey, commandKey: shortKey }]
-            : [];
-
-          registerAction(
-            `action.sidebars.toggle.${panelIdentifier}`,
-            { topic, titleKey, defaultShortCuts, allowGlobalOverride: true },
-            () => this.toggleSidebar(panelIdentifier, true)
-          );
-        });
-    }
-
     registerAction(
       "action.canvas.clean-view-and-hand-tool",
       {
@@ -1182,6 +1155,19 @@ export class EditorController extends ViewController {
     tabElement.addEventListener("click", () => {
       this.toggleSidebar(panelElement.identifier, true);
     });
+
+    const topic = "0040-action-topics.sidebars";
+    const panelIdentifier = panelElement.identifier;
+    const titleKey = panelElement.name ?? `sidebar.${panelIdentifier}`;
+    const defaultShortCuts = panelElement.defaultShortCut
+      ? [panelElement.defaultShortCut]
+      : [];
+
+    registerAction(
+      `action.sidebars.toggle.${panelIdentifier}`,
+      { topic, titleKey, defaultShortCuts, allowGlobalOverride: true },
+      () => this.toggleSidebar(panelIdentifier, true)
+    );
   }
 
   getSidebarPanel(panelName) {
