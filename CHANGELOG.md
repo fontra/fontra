@@ -12,6 +12,7 @@
 
 ### Improvements
 
+- [plugins] Make addSidebarPanel() register the (shortcut) action, so plugin sidebar panels can get shortcuts, too. [PR 2859](https://github.com/fontra/fontra/pull/2859)
 - [plugins] Make addEditTool() register the (shortcut) action, so plugin tools can get shortcuts, too. [Issue 2846](https://github.com/fontra/fontra/issues/2846), [PR 2858](https://github.com/fontra/fontra/pull/2858)
 - [fontra-pak] Delete temporary export log file when an export is cancelled. Contributed by Adrien Alais. [fontra-pak PR 331](https://github.com/fontra/fontra-pak/pull/331)
 - [plugins] Improve the URL scheme a bit: use plugin URLs with a scheme or local urls starting with a slash as-is; other paths are interpreted as github paths and routed via jsdelivr. [Issue 2847](https://github.com/fontra/fontra/issues/2847), [PR 2857](https://github.com/fontra/fontra/pull/2857)
