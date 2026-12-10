@@ -4,7 +4,7 @@
 
 ### New features
 
-- [plugins] Plugins start functions will get passed a third argument containing selected Fontra modules. [PR 2854](https://github.com/fontra/fontra/pull/2854)
+- [plugins] Plugin `start` functions will get passed a third argument containing selected Fontra modules. [PR 2854](https://github.com/fontra/fontra/pull/2854)
 - [fontra-pak] Add "Open Recent" menu. Contributed by Adrien Alais. [fontra-pak Issue 305](https://github.com/fontra/fontra-pak/issues/305), [fontra-pak PR 319](https://github.com/fontra/fontra-pak/pull/319)
 - [plugins] Use a user-settable local folder for plugins, to make it easier to develop plugins locally. Fontra Pak now has a Preferences panel for this. [PR 2839](https://github.com/fontra/fontra/pull/2839), [fontra-pak PR 317](https://github.com/fontra/fontra-pak/pull/317)
 
