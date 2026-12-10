@@ -82,6 +82,10 @@ export const strings = {
     "Ajuste fino das setas de teclado",
   "application-settings.editor-behavior.nudge-shift": "Shift",
   "application-settings.editor-behavior.nudge-shift-control": "Shift+Control/Command",
+  "application-settings.editor-behavior.physical-unit-scale-for-text-size":
+    "Scale factor",
+  "application-settings.editor-behavior.physical-unit-scale-for-text-size-section":
+    "Physical unit scale for text size",
   "application-settings.editor-behavior.rect-select-live-modifier-keys":
     "Usar teclas modificadoras em tempo real para a seleção retangular",
   "application-settings.editor-behavior.selection-behavior-section":

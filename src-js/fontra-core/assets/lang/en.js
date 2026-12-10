@@ -76,6 +76,10 @@ export const strings = {
   "application-settings.editor-behavior.arrow-key-section": "Arrow key nudge values",
   "application-settings.editor-behavior.nudge-shift": "Shift",
   "application-settings.editor-behavior.nudge-shift-control": "Shift+Control/Command",
+  "application-settings.editor-behavior.physical-unit-scale-for-text-size":
+    "Scale factor",
+  "application-settings.editor-behavior.physical-unit-scale-for-text-size-section":
+    "Physical unit scale for text size",
   "application-settings.editor-behavior.rect-select-live-modifier-keys":
     "Use live modifier keys for rectangle-select",
   "application-settings.editor-behavior.selection-behavior-section":
