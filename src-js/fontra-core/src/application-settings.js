@@ -14,6 +14,7 @@ export const applicationSettingsController = new ObservableController({
   arrowKeyNudgeValueShiftControl: 100,
   plugins: [],
   physicalUnitScale: 1.0, // This scaling value calibrates the "Size" field of "Text layout options"
+  pinEditingGlyphSide: "center", // left, center, right
 });
 
 export const applicationSettings = applicationSettingsController.model;
