@@ -24,6 +24,18 @@ export const NumberFormatter = {
   },
 };
 
+export const PositiveNumberFormatter = {
+  toString: (value) => value.toString(),
+  fromString: (value) => {
+    const number = Number(value);
+    if (isNaN(number) || !value || number <= 0) {
+      return { error: "not a positive number" };
+    } else {
+      return { value: number };
+    }
+  },
+};
+
 export const OptionalNumberFormatter = {
   toString: (value) => (value != undefined ? value.toString() : ""),
   fromString: (value) => {
