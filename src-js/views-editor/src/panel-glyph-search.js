@@ -11,6 +11,7 @@ import Panel from "./panel.js";
 export default class GlyphSearchPanel extends Panel {
   identifier = "glyph-search";
   iconPath = "/images/magnifyingglass.svg";
+  defaultShortCut = { baseKey: "f", commandKey: true };
 
   static styles = `
     .glyph-search-section {
