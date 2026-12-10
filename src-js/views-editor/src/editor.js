@@ -620,35 +620,6 @@ export class EditorController extends ViewController {
         });
     }
 
-    {
-      const topic = "0010-action-topics.tools";
-
-      const defaultKeys = {};
-      for (const [i, toolIdentifier] of enumerate(Object.keys(this.topLevelTools), 1)) {
-        if (i <= 9) {
-          defaultKeys[toolIdentifier] = `${i}`;
-        }
-      }
-
-      for (const toolIdentifier of Object.keys(this.tools)) {
-        const isSubTool = !this.topLevelTools[toolIdentifier];
-        const titleKey = `editor.${toolIdentifier}`;
-        const defaultKey = defaultKeys[toolIdentifier];
-        const defaultShortCuts = defaultKey ? [{ baseKey: defaultKey }] : [];
-        registerAction(
-          `actions.tools.${toolIdentifier}`,
-          {
-            topic,
-            titleKey,
-            defaultShortCuts: defaultShortCuts,
-          },
-          () => {
-            this.setSelectedTool(toolIdentifier, isSubTool);
-          }
-        );
-      }
-    }
-
     registerAction(
       "action.canvas.clean-view-and-hand-tool",
       {
@@ -968,8 +939,10 @@ export class EditorController extends ViewController {
       HandTool,
     ];
 
-    for (const editToolClass of editToolClasses) {
-      this.addEditTool(new editToolClass(this));
+    for (const [i, editToolClass] of enumerate(editToolClasses, 1)) {
+      const tool = new editToolClass(this);
+      tool.defaultShortCut = { baseKey: `${i}` };
+      this.addEditTool(tool);
     }
 
     this.setSelectedTool("pointer-tool");
@@ -1007,6 +980,8 @@ export class EditorController extends ViewController {
     this.tools[tool.identifier] = tool;
     this.topLevelTools[tool.identifier] = tool;
 
+    this._registerActionForTool(tool);
+
     let wrapperID = "edit-tools";
 
     const toolDefs = [];
@@ -1016,6 +991,8 @@ export class EditorController extends ViewController {
         const subTool = new subToolClass(this);
         toolDefs.push(subTool);
         this.tools[subTool.identifier] = subTool;
+
+        this._registerActionForTool(subTool);
       }
 
       wrapperID = `edit-tools-multi-wrapper-${tool.identifier}`;
@@ -1109,6 +1086,28 @@ export class EditorController extends ViewController {
       }
       editToolsElement.appendChild(toolButton);
     }
+  }
+
+  _registerActionForTool(tool) {
+    const topic = "0010-action-topics.tools";
+
+    const toolIdentifier = tool.identifier;
+
+    const isSubTool = !this.topLevelTools[toolIdentifier];
+    const titleKey = `editor.${toolIdentifier}`;
+    const defaultShortCuts = tool.defaultShortCut ? [tool.defaultShortCut] : [];
+
+    registerAction(
+      `actions.tools.${toolIdentifier}`,
+      {
+        topic,
+        titleKey,
+        defaultShortCuts: defaultShortCuts,
+      },
+      () => {
+        this.setSelectedTool(toolIdentifier, isSubTool);
+      }
+    );
   }
 
   initSidebars() {
