@@ -2,7 +2,11 @@ import { applicationSettingsController } from "@fontra/core/application-settings
 import * as html from "@fontra/core/html-utils.js";
 import { addStyleSheet } from "@fontra/core/html-utils.js";
 import { MultiPanelBasePanel } from "@fontra/core/multi-panel.js";
-import { labeledCheckbox, labeledTextInput } from "@fontra/core/ui-utils.js";
+import {
+  labeledCheckbox,
+  labeledPopupSelect,
+  labeledTextInput,
+} from "@fontra/core/ui-utils.js";
 import {
   PositiveNumberFormatter,
   UnsignedIntegerFormatter,
@@ -16,6 +20,7 @@ addStyleSheet(`
     padding: 1em;
     display: grid;
     grid-template-columns: min-content auto;
+    align-items: center;
     gap: 0.5em;
   }
 
@@ -30,6 +35,11 @@ addStyleSheet(`
 
   input[type="number"] {
     width: 5em;
+  }
+
+  .pin-glyph-side-select {
+    min-width: max-content;
+    max-width: 12em;
   }
   `);
 
@@ -100,6 +110,35 @@ export class EditorBehaviorPanel extends MultiPanelBasePanel {
           continuous: false,
           type: "number",
         }
+      ),
+      html.span({ class: "section-header" }, [
+        translate("application-settings.editor-behavior.pin-editing-glyph-section"),
+      ]),
+      ...labeledPopupSelect(
+        translate("application-settings.editor-behavior.pin-editing-glyph-side"),
+        applicationSettingsController,
+        "pinEditingGlyphSide",
+        [
+          {
+            value: "left",
+            label: translate(
+              "application-settings.editor-behavior.pin-editing-glyph-side-left"
+            ),
+          },
+          {
+            value: "center",
+            label: translate(
+              "application-settings.editor-behavior.pin-editing-glyph-side-center"
+            ),
+          },
+          {
+            value: "right",
+            label: translate(
+              "application-settings.editor-behavior.pin-editing-glyph-side-right"
+            ),
+          },
+        ],
+        { class: "pin-glyph-side-select" }
       )
     );
 
