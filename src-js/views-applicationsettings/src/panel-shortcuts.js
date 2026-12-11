@@ -21,6 +21,9 @@ function getShortCutsGrouped() {
   const shortCutsGrouped = {};
   for (const actionIdentifier of getActionIdentifiers()) {
     const actionInfo = getActionInfo(actionIdentifier);
+    if (!actionInfo) {
+      continue;
+    }
     const topic = actionInfo.topic || "9999-shortcuts.other";
     if (!shortCutsGrouped[topic]) {
       shortCutsGrouped[topic] = [];
