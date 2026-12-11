@@ -12,6 +12,7 @@
 
 ### Improvements
 
+- [fontra pak] Handle reporting unsupported file types more consistently. Contributed by Adrien Alais. [fontra-pak PR 333](https://github.com/fontra/fontra-pak/pull/333)
 - [plugins] Make addSidebarPanel() register the (shortcut) action, so plugin sidebar panels can get shortcuts, too. [PR 2859](https://github.com/fontra/fontra/pull/2859)
 - [plugins] Make addEditTool() register the (shortcut) action, so plugin tools can get shortcuts, too. Also let plugin tools provide their own name. [Issue 2846](https://github.com/fontra/fontra/issues/2846), [PR 2858](https://github.com/fontra/fontra/pull/2858), [PR 2860](https://github.com/fontra/fontra/pull/2860)
 - [fontra-pak] Delete temporary export log file when an export is cancelled. Contributed by Adrien Alais. [fontra-pak PR 331](https://github.com/fontra/fontra-pak/pull/331)
@@ -26,6 +27,7 @@
 
 ### Fixes
 
+- [fontra pak] Check for open projects when quitting via Quit action. Contributed by Adrien Alais. [fontra-pak PR 332](https://github.com/fontra/fontra-pak/pull/332)
 - [fontra pak/linux] Fix a bundling issue on Linux, preventing a crash in some environments. Contributed by Tarik Rokhsane. [fontra-pak PR 323](https://github.com/fontra/fontra-pak/pull/323)
 - [fontra pak] Don't show download menu when running as flatpak. Contributed by Adrien Alais. [fontra-pak PR 328](https://github.com/fontra/fontra-pak/pull/328)
 - [fontra pak] Fix dialog display when the main window is minimized. Contributed by Adrien Alais. [fontra-pak PR 329](https://github.com/fontra/fontra-pak/pull/329)
