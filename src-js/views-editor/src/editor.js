@@ -989,7 +989,7 @@ export class EditorController extends ViewController {
           "class":
             wrapperID === "edit-tools" ? "tool-button selected" : "subtool-button",
           "data-tool": tool.identifier,
-          "title": translate("editor." + tool.identifier),
+          "title": tool.name ?? translate("editor." + tool.identifier),
         },
         [
           html.createDomElement("inline-svg", {
@@ -1067,7 +1067,7 @@ export class EditorController extends ViewController {
     const toolIdentifier = tool.identifier;
 
     const isSubTool = !this.topLevelTools[toolIdentifier];
-    const titleKey = `editor.${toolIdentifier}`;
+    const titleKey = tool.name ?? `editor.${toolIdentifier}`;
     const defaultShortCuts = tool.defaultShortCut ? [tool.defaultShortCut] : [];
 
     registerAction(
