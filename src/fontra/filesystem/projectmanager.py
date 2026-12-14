@@ -63,7 +63,7 @@ class FileSystemProjectManager:
         exportManager: ExportManager | None = None,
         projectOpenListener: ProjectOpenListener | None = None,
     ):
-        self.rootPath = rootPath
+        self.rootPath = None if rootPath is None else rootPath.resolve()
         self.singleFilePath = None
         self.maxFolderDepth = maxFolderDepth
         self.readOnly = readOnly
