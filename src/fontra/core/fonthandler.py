@@ -2,6 +2,7 @@ import asyncio
 import base64
 import functools
 import logging
+import re
 import traceback
 from collections import UserDict, defaultdict
 from contextlib import asynccontextmanager
@@ -316,6 +317,9 @@ class FontHandler:
     ) -> dict | None:
         if not hasattr(self.backend, "getBackgroundImage"):
             return None
+        if re.fullmatch(r"[A-Za-z0-9-]+", imageIdentifier) is None:
+            raise ValueError(f"invalid image identifier: {imageIdentifier!r}")
+
         imageData = await self.backend.getBackgroundImage(imageIdentifier)
         if imageData is None:
             return None
@@ -349,6 +353,9 @@ class FontHandler:
         if self.readOnly:
             logger.warning("Skip writing background image: read-only")
             return
+        if re.fullmatch(r"[A-Za-z0-9-]+", imageIdentifier) is None:
+            raise ValueError(f"invalid image identifier: {imageIdentifier!r}")
+
         await self.backend.putBackgroundImage(
             imageIdentifier,
             ImageData(type=data["type"], data=base64.b64decode(data["data"])),
