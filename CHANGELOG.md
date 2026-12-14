@@ -12,6 +12,8 @@
 
 ### Improvements
 
+- [fontra pak/windows/linux] Raise existing instance when launched without arguments. Contributed by Adrien Alais. [fontra-pak PR 337](https://github.com/fontra/fontra-pak/pull/337)
+- [fontra pak] Make manually checking for updates non-blocking. Contributed by Adrien Alais. [fontra-pak PR 334](https://github.com/fontra/fontra-pak/pull/334)
 - [fontra pak] Handle reporting unsupported file types more consistently. Contributed by Adrien Alais. [fontra-pak PR 333](https://github.com/fontra/fontra-pak/pull/333)
 - [plugins] Make addSidebarPanel() register the (shortcut) action, so plugin sidebar panels can get shortcuts, too. [PR 2859](https://github.com/fontra/fontra/pull/2859)
 - [plugins] Make addEditTool() register the (shortcut) action, so plugin tools can get shortcuts, too. Also let plugin tools provide their own name. [Issue 2846](https://github.com/fontra/fontra/issues/2846), [PR 2858](https://github.com/fontra/fontra/pull/2858), [PR 2860](https://github.com/fontra/fontra/pull/2860)
