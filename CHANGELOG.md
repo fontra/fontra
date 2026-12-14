@@ -29,6 +29,7 @@
 
 ### Fixes
 
+- [fontra pak/windows] Fix visual glitch when the user changes the OS light/dark settings. Contributed by Adrien Alais. [fontra-pak PR 338](https://github.com/fontra/fontra-pak/pull/338)
 - [fontra pak] Check for open projects when quitting via Quit action. Contributed by Adrien Alais. [fontra-pak PR 332](https://github.com/fontra/fontra-pak/pull/332)
 - [fontra pak/linux] Fix a bundling issue on Linux, preventing a crash in some environments. Contributed by Tarik Rokhsane. [fontra-pak PR 323](https://github.com/fontra/fontra-pak/pull/323)
 - [fontra pak] Don't show download menu when running as flatpak. Contributed by Adrien Alais. [fontra-pak PR 328](https://github.com/fontra/fontra-pak/pull/328)
