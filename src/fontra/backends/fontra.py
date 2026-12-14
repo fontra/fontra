@@ -58,7 +58,7 @@ class FontraBackend(WatchableBackend, WritableBaseBackend):
         if not hasattr(path, "read_text"):
             self.path = pathlib.Path(path).resolve()
         else:
-            self.path = path
+            self.path = path.resolve()
         if create:
             if self.path.is_dir():
                 shutil.rmtree(self.path)
@@ -214,7 +214,9 @@ class FontraBackend(WatchableBackend, WritableBaseBackend):
     async def getBackgroundImage(self, imageIdentifier: str) -> ImageData | None:
         for imageType in [ImageType.PNG, ImageType.JPEG]:
             fileName = f"{imageIdentifier}.{imageType.lower()}"
-            path = self.backgroundImagesDir / fileName
+            path = (self.backgroundImagesDir / fileName).resolve()
+            if not path.is_relative_to(self.backgroundImagesDir):
+                raise ValueError(f"invalid background image file name: {fileName:!r}")
             if path.is_file():
                 return ImageData(type=imageType, data=path.read_bytes())
 
@@ -223,7 +225,9 @@ class FontraBackend(WatchableBackend, WritableBaseBackend):
     async def putBackgroundImage(self, imageIdentifier: str, data: ImageData) -> None:
         fileName = f"{imageIdentifier}.{data.type.lower()}"
         self.backgroundImagesDir.mkdir(exist_ok=True)
-        path = self.backgroundImagesDir / fileName
+        path = (self.backgroundImagesDir / fileName).resolve()
+        if not path.is_relative_to(self.backgroundImagesDir):
+            raise ValueError(f"invalid background image file name: {fileName:!r}")
         path.write_bytes(data.data)
         self.fileWatcherIgnoreNextChange(path)
 
