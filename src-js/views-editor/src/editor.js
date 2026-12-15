@@ -741,7 +741,14 @@ export class EditorController extends ViewController {
   async initPlugins() {
     const coreInternals = await import("@fontra/core/core-internals.js");
     const editorInternals = await import("./editor-internals.js");
-    await loadPlugins("editor", this, { core: coreInternals, editor: editorInternals });
+    const webComponentsInternals =
+      await import("@fontra/web-components/web-components-internals.js");
+
+    await loadPlugins("editor", this, {
+      core: coreInternals,
+      editor: editorInternals,
+      webComponents: webComponentsInternals,
+    });
   }
 
   async updateWithDelay() {
