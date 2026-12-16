@@ -636,6 +636,11 @@ describe("shaper tests", () => {
         { name: "top", x: 170, y: 884 },
       ],
     },
+    // A ligature without numbered anchors: marks attach to it as to a base
+    H_H_H: {
+      xAdvance: 1200,
+      anchors: [{ name: "top", x: 1000, y: 720 }],
+    },
   };
 
   propagateAnchors(markGlyphObjects);
@@ -1276,6 +1281,50 @@ feature liga {
       expect(glyphs).to.deep.equal(testCase.expectedOutputGlyphs);
     }
   );
+
+  it("mark on a ligature without numbered anchors", () => {
+    const { fontData, insertMarkers } = buildShaperFont(
+      1000,
+      markToLigatureInputGlyphOrder,
+      {
+        featureSource: `
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+
+feature liga {
+  sub H H H by H_H_H;
+} liga;
+`,
+        glyphClasses: markToLigatureGlyphClasses,
+      }
+    );
+
+    const shaper = getShaper({
+      fontData,
+      nominalGlyphFunc,
+      glyphOrder: markToLigatureInputGlyphOrder,
+      isGlyphMarkFunc,
+      insertMarkers,
+    });
+
+    const { glyphs } = shaper.shape(
+      [ord("H"), ord("H"), ord("H"), 0x0307 /* dotaccentcomb */],
+      markGlyphObjects,
+      {}
+    );
+
+    // The mark attaches to the plain "top" anchor of H_H_H
+    expect(
+      glyphs.map(({ glyphname, xOffset, yOffset }) => ({
+        glyphname,
+        xOffset,
+        yOffset,
+      }))
+    ).to.deep.equal([
+      { glyphname: "H_H_H", xOffset: 0, yOffset: 0 },
+      { glyphname: "dotaccentcomb", xOffset: -300, yOffset: -10 },
+    ]);
+  });
 
   it("test glyph-classification-gdef-override", () => {
     const gdefFeatureCode = `

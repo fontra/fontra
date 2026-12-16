@@ -789,9 +789,14 @@ function _applyMarkPositioning(
     const componentIndexOneBased = ligatureProps & 0x0f;
 
     if (!glyph.mark) {
-      baseLigatureId = ligatureProps >> 5;
-      const numLigatureComponents =
-        ligatureProps & IS_LIG_BASE ? ligatureProps & 0x0f : 1;
+      // HarfBuzz flags every ligature substitution result as a ligature. Treat
+      // it as one only if it has numbered anchors ("top_1"); otherwise marks
+      // attach to it as to a base, as with a MarkBasePos lookup.
+      const isLigature =
+        ligatureProps & IS_LIG_BASE &&
+        hasLigatureAnchors(glyphObject.propagatedAnchors);
+      baseLigatureId = isLigature ? ligatureProps >> 5 : 0;
+      const numLigatureComponents = isLigature ? ligatureProps & 0x0f : 1;
 
       if (markToMark) {
         // Set up an array with empty anchor dicts, to be populated by
@@ -807,8 +812,7 @@ function _applyMarkPositioning(
           glyph.yOffset
         );
 
-        if (ligatureProps & IS_LIG_BASE) {
-          // This glyph is a ligature
+        if (isLigature) {
           baseAnchors = splitLigatureAnchors(numLigatureComponents, glyphAnchors);
         } else {
           baseLigatureId = 0;
@@ -922,6 +926,10 @@ function collectAnchors(
   }
 
   return anchorsBySuffix;
+}
+
+function hasLigatureAnchors(anchors) {
+  return (anchors || []).some(({ name }) => /^.+_\d+$/.test(name));
 }
 
 function splitLigatureAnchors(numLigatureComponents, anchors) {
