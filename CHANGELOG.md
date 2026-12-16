@@ -29,6 +29,7 @@
 
 ### Fixes
 
+- [shaping] Fix an incompatibility with Fontra's mark-to-ligature emulation: attach marks to a ligature without numbered anchors as to a base. Contributed by Santhosh Thottingal. [PR 2861](https://github.com/fontra/fontra/pull/2861)
 - [fontra pak/windows] Fix visual glitch when the user changes the OS light/dark settings. Contributed by Adrien Alais. [fontra-pak PR 338](https://github.com/fontra/fontra-pak/pull/338)
 - [fontra pak] Check for open projects when quitting via Quit action. Contributed by Adrien Alais. [fontra-pak PR 332](https://github.com/fontra/fontra-pak/pull/332)
 - [fontra pak/linux] Fix a bundling issue on Linux, preventing a crash in some environments. Contributed by Tarik Rokhsane. [fontra-pak PR 323](https://github.com/fontra/fontra-pak/pull/323)
