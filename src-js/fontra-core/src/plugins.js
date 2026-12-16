@@ -74,7 +74,7 @@ export async function loadPlugins(pluginType, pluginOwner, internals) {
 
     const { pluginInfo, error } = await fetchPluginInfo(pluginPath);
     if (error) {
-      console.log(`Skipping plugin "${address}": ${error}`);
+      console.error(`Skipping plugin "${address}": ${error}`);
       continue;
     }
 
@@ -83,8 +83,8 @@ export async function loadPlugins(pluginType, pluginOwner, internals) {
         pluginInfo["minimum-fontra-version"]
       );
       if (fontraVersion < minimumFontraVersion) {
-        console.log(
-          `Plugin ${pluginInfo.name} requires Fontra ${
+        console.error(
+          `Plugin "${pluginInfo.name || address}" requires Fontra ${
             pluginInfo["minimum-fontra-version"] // Original min version, not normalized
           } or up`
         );
@@ -96,8 +96,10 @@ export async function loadPlugins(pluginType, pluginOwner, internals) {
       ({ type }) => type === pluginType
     );
     if (!entryPoint) {
-      console.log(
-        `Skipping plugin "${address}": no entry point found for ${pluginType}`
+      console.error(
+        `Skipping plugin "${
+          pluginInfo.name || address
+        }": no entry point found for ${pluginType}`
       );
       continue;
     }
