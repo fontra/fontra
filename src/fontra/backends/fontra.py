@@ -216,7 +216,7 @@ class FontraBackend(WatchableBackend, WritableBaseBackend):
             fileName = f"{imageIdentifier}.{imageType.lower()}"
             path = (self.backgroundImagesDir / fileName).resolve()
             if not path.is_relative_to(self.backgroundImagesDir):
-                raise ValueError(f"invalid background image file name: {fileName:!r}")
+                raise ValueError(f"invalid background image file name: {fileName!r}")
             if path.is_file():
                 return ImageData(type=imageType, data=path.read_bytes())
 
@@ -227,7 +227,7 @@ class FontraBackend(WatchableBackend, WritableBaseBackend):
         self.backgroundImagesDir.mkdir(exist_ok=True)
         path = (self.backgroundImagesDir / fileName).resolve()
         if not path.is_relative_to(self.backgroundImagesDir):
-            raise ValueError(f"invalid background image file name: {fileName:!r}")
+            raise ValueError(f"invalid background image file name: {fileName!r}")
         path.write_bytes(data.data)
         self.fileWatcherIgnoreNextChange(path)
 
