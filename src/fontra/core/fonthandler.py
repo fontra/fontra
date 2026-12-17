@@ -21,7 +21,7 @@ from .changes import (
     patternIntersect,
     patternUnion,
 )
-from .classes import Font, FontInfo, FontSource, ImageData, VariableGlyph
+from .classes import Font, FontInfo, FontSource, ImageData, ImageType, VariableGlyph
 from .lrucache import LRUCache
 from .protocols import (
     ExportManager,
@@ -358,7 +358,9 @@ class FontHandler:
 
         await self.backend.putBackgroundImage(
             imageIdentifier,
-            ImageData(type=data["type"], data=base64.b64decode(data["data"])),
+            ImageData(
+                type=ImageType(data["type"]), data=base64.b64decode(data["data"])
+            ),
         )
 
     @remoteMethod

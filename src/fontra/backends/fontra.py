@@ -212,22 +212,24 @@ class FontraBackend(WatchableBackend, WritableBaseBackend):
         self._scheduler.schedule(self._writeFontData)
 
     async def getBackgroundImage(self, imageIdentifier: str) -> ImageData | None:
-        for imageType in [ImageType.PNG, ImageType.JPEG]:
+        for imageType in ImageType:
             fileName = f"{imageIdentifier}.{imageType.lower()}"
             path = (self.backgroundImagesDir / fileName).resolve()
             if not path.is_relative_to(self.backgroundImagesDir):
-                raise ValueError(f"invalid background image file name: {fileName:!r}")
+                raise ValueError(f"invalid background image file name: {fileName!r}")
             if path.is_file():
                 return ImageData(type=imageType, data=path.read_bytes())
 
         return None  # Image not found
 
     async def putBackgroundImage(self, imageIdentifier: str, data: ImageData) -> None:
+        if data.type.lower() not in list(ImageType):
+            raise ValueError(f"invalid background image type: {data.type}")
         fileName = f"{imageIdentifier}.{data.type.lower()}"
         self.backgroundImagesDir.mkdir(exist_ok=True)
         path = (self.backgroundImagesDir / fileName).resolve()
         if not path.is_relative_to(self.backgroundImagesDir):
-            raise ValueError(f"invalid background image file name: {fileName:!r}")
+            raise ValueError(f"invalid background image file name: {fileName!r}")
         path.write_bytes(data.data)
         self.fileWatcherIgnoreNextChange(path)
 
