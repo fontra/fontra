@@ -149,6 +149,9 @@ class FileSystemProjectManager:
                 _iterFolder(self.rootPath, fileExtensions, self.maxFolderDepth)
             )
         for projectPath in paths:
+            if not projectPath.resolve().is_relative_to(self.rootPath):
+                # Skip symbolic links that point outside the root folder
+                continue
             projectItems = projectPath.parts
             assert projectItems[: len(rootItems)] == rootItems
             projectPaths.append("/".join(projectItems[len(rootItems) :]))
