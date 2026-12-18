@@ -1,6 +1,6 @@
 # Changelog for Fontra
 
-## 2026-11-?? [version 2026.11.0]
+## 2026-12-18 [version 2026.12.0]
 
 ### New features
 
@@ -12,6 +12,7 @@
 
 ### Improvements
 
+- [plugins] Miscellaneous improvements for plugins: expose more core internals; expose web components; allow plugins to specify a minimum Fontra version. [PR 2864](https://github.com/fontra/fontra/pull/2864)
 - [fontra pak/windows/linux] Raise existing instance when launched without arguments. Contributed by Adrien Alais. [fontra-pak PR 337](https://github.com/fontra/fontra-pak/pull/337)
 - [fontra pak] Make manually checking for updates non-blocking. Contributed by Adrien Alais. [fontra-pak PR 334](https://github.com/fontra/fontra-pak/pull/334)
 - [fontra pak] Handle reporting unsupported file types more consistently. Contributed by Adrien Alais. [fontra-pak PR 333](https://github.com/fontra/fontra-pak/pull/333)
