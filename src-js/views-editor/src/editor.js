@@ -319,6 +319,10 @@ export class EditorController extends ViewController {
       }
     });
 
+    applicationSettingsController.addKeyListener(["plugins"], (event) => {
+      this.onPluginsUpdated();
+    });
+
     this.updateWithDelay();
   }
 
@@ -749,6 +753,21 @@ export class EditorController extends ViewController {
       editor: editorInternals,
       webComponents: webComponentsInternals,
     });
+  }
+
+  async onPluginsUpdated() {
+    const result = await dialog(
+      translate("plugin-manager.reload-page-dialog.title"),
+      translate("plugin-manager.reload-page-dialog.message"),
+      [
+        { title: translate("dialog.cancel"), isCancelButton: true },
+        { title: translate("dialog.okay"), isDefaultButton: true },
+      ]
+    );
+
+    if (result) {
+      location.reload();
+    }
   }
 
   async updateWithDelay() {

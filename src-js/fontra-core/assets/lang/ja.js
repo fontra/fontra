@@ -350,6 +350,10 @@ export const strings = {
   "plugin-manager.add-plugin-dialog.label.path": "プラグインのパス:",
   "plugin-manager.add-plugin-dialog.title": "プラグインを追加",
   "plugin-manager.add-plugin-dialog.warning.title": "エラー",
+  "plugin-manager.reload-page-dialog.message":
+    "Reloading the page is needed to see any new plugins, but this will clear the undo history.",
+  "plugin-manager.reload-page-dialog.title":
+    "The plugin configuration has changed. Reload the page?",
   "plugin-manager.title": "Fontraプラグイン:",
   "plugin-manager.warning.fetching-error":
     "プラグインを取得している間にエラーが発生しました。",

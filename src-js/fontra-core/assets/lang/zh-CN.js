@@ -336,6 +336,10 @@ export const strings = {
   "plugin-manager.add-plugin-dialog.label.path": "插件路径：",
   "plugin-manager.add-plugin-dialog.title": "添加插件",
   "plugin-manager.add-plugin-dialog.warning.title": "错误",
+  "plugin-manager.reload-page-dialog.message":
+    "Reloading the page is needed to see any new plugins, but this will clear the undo history.",
+  "plugin-manager.reload-page-dialog.title":
+    "The plugin configuration has changed. Reload the page?",
   "plugin-manager.title": "Fontra 插件：",
   "plugin-manager.warning.fetching-error": "获取插件时发生了错误。",
   "plugin-manager.warning.not-found": "无法找到插件。",
