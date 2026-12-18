@@ -62,6 +62,9 @@ async function fetchPluginInfo(pluginPath) {
 }
 
 export async function loadPlugins(pluginType, pluginOwner, internals) {
+  const serverInfo = await fetchJSON("/serverinfo");
+  const fontraVersion = normalizeFontraVersion(serverInfo["Fontra version"]);
+
   for (const { address, types } of applicationSettings.plugins) {
     if (!types.includes(pluginType)) {
       continue;
@@ -71,16 +74,32 @@ export async function loadPlugins(pluginType, pluginOwner, internals) {
 
     const { pluginInfo, error } = await fetchPluginInfo(pluginPath);
     if (error) {
-      console.log(`Skipping plugin "${address}": ${error}`);
+      console.error(`Skipping plugin "${address}": ${error}`);
       continue;
+    }
+
+    if (pluginInfo["minimum-fontra-version"]) {
+      const minimumFontraVersion = normalizeFontraVersion(
+        pluginInfo["minimum-fontra-version"]
+      );
+      if (fontraVersion < minimumFontraVersion) {
+        console.error(
+          `Plugin "${pluginInfo.name || address}" requires Fontra ${
+            pluginInfo["minimum-fontra-version"] // Original min version, not normalized
+          } or up`
+        );
+        continue;
+      }
     }
 
     const entryPoint = pluginInfo["entry-points"].find(
       ({ type }) => type === pluginType
     );
     if (!entryPoint) {
-      console.log(
-        `Skipping plugin "${address}": no entry point found for ${pluginType}`
+      console.error(
+        `Skipping plugin "${
+          pluginInfo.name || address
+        }": no entry point found for ${pluginType}`
       );
       continue;
     }
@@ -139,4 +158,13 @@ export function parsePluginBasePath(address, version = "latest") {
 
 function hasScheme(url) {
   return /^[a-z][a-z\d+.-]*:\/\//i.test(url);
+}
+
+function normalizeFontraVersion(versionString) {
+  let [year, month, patch, dev] = versionString.split(".");
+  month = month.padStart(2, "0");
+  patch = patch.padStart(4, "0");
+  dev = dev ? `.${dev}` : "";
+
+  return `${year}.${month}.${patch}${dev}`;
 }

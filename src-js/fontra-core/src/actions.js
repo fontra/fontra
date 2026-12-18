@@ -295,6 +295,10 @@ function loadActionsByBaseKey() {
   }
   actionsByBaseKey = {};
   for (const [actionIdentifier, action] of Object.entries(actionInfoController.model)) {
+    if (!action) {
+      // Can happen when localData is manually edited
+      continue;
+    }
     for (const shortCut of action.customShortCuts || action.defaultShortCuts || []) {
       if (!actionsByBaseKey[shortCut.baseKey]) {
         actionsByBaseKey[shortCut.baseKey] = [];
