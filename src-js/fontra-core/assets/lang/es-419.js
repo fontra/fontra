@@ -67,7 +67,7 @@ export const strings = {
   "action.reverse-contour": "Invertir dirección del contorno",
   "action.select-all": "Seleccionar todo",
   "action.select-none": "Deseleccionar",
-  "action.set-contour-start": "Establecer punto de inicio",
+  "action.set-contour-start": "Establecer nodo de inicio",
   "action.undo": "Deshacer",
   "action.unlock-background-images": "Desbloquear imágenes de fondo",
   "action.unlock-guideline": "Desbloquear línea guía",
