@@ -1,5 +1,15 @@
 # Changelog for Fontra
 
+## 2026-12-?? [version 2026.12.1]
+
+### New features
+
+### Improvements
+
+- [editor] Ask the user to reload the page after a change in plugin configuration. [PR 2865](https://github.com/fontra/fontra/pull/2865)
+
+### Fixes
+
 ## 2026-12-18 [version 2026.12.0]
 
 ### New features
