@@ -352,6 +352,10 @@ export const strings = {
   "plugin-manager.add-plugin-dialog.label.path": "Plugin Pfad:",
   "plugin-manager.add-plugin-dialog.title": "Plugin hinzufügen",
   "plugin-manager.add-plugin-dialog.warning.title": "Fehlermeldung",
+  "plugin-manager.reload-page-dialog.message":
+    "Reloading the page is needed to see any new plugins, but this will clear the undo history.",
+  "plugin-manager.reload-page-dialog.title":
+    "The plugin configuration has changed. Reload the page?",
   "plugin-manager.title": "Fontra Plugins:",
   "plugin-manager.warning.fetching-error":
     "Ein Fehler trat auf beim laden des Plugins.",

@@ -351,6 +351,10 @@ export const strings = {
   "plugin-manager.add-plugin-dialog.label.path": "Sti til utvidelse:",
   "plugin-manager.add-plugin-dialog.title": "Legg til utvidelse",
   "plugin-manager.add-plugin-dialog.warning.title": "Feil",
+  "plugin-manager.reload-page-dialog.message":
+    "Reloading the page is needed to see any new plugins, but this will clear the undo history.",
+  "plugin-manager.reload-page-dialog.title":
+    "The plugin configuration has changed. Reload the page?",
   "plugin-manager.title": "Fontra-utvidelser:",
   "plugin-manager.warning.fetching-error":
     "Det oppstod en feil ved henting av utvidelsen.",

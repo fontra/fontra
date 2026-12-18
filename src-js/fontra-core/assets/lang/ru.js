@@ -352,6 +352,10 @@ export const strings = {
   "plugin-manager.add-plugin-dialog.label.path": "Путь плагина:",
   "plugin-manager.add-plugin-dialog.title": "Добавить плагин",
   "plugin-manager.add-plugin-dialog.warning.title": "Ошибка",
+  "plugin-manager.reload-page-dialog.message":
+    "Reloading the page is needed to see any new plugins, but this will clear the undo history.",
+  "plugin-manager.reload-page-dialog.title":
+    "The plugin configuration has changed. Reload the page?",
   "plugin-manager.title": "Плагины Фонтры:",
   "plugin-manager.warning.fetching-error": "Произошла ошибка при получении плагина.",
   "plugin-manager.warning.not-found": "Плагин не найден.",

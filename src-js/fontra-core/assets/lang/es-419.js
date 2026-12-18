@@ -363,6 +363,10 @@ export const strings = {
   "plugin-manager.add-plugin-dialog.label.path": "Ruta del plugin:",
   "plugin-manager.add-plugin-dialog.title": "Agregar plugin",
   "plugin-manager.add-plugin-dialog.warning.title": "Error",
+  "plugin-manager.reload-page-dialog.message":
+    "Reloading the page is needed to see any new plugins, but this will clear the undo history.",
+  "plugin-manager.reload-page-dialog.title":
+    "The plugin configuration has changed. Reload the page?",
   "plugin-manager.title": "Plugins de Fontra:",
   "plugin-manager.warning.fetching-error": "Ocurrió un error al obtener el plugin.",
   "plugin-manager.warning.not-found": "Plugin no encontrado.",

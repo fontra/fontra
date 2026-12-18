@@ -337,6 +337,10 @@ export const strings = {
   "plugin-manager.add-plugin-dialog.label.path": "擴充功能路徑：",
   "plugin-manager.add-plugin-dialog.title": "新增擴充功能",
   "plugin-manager.add-plugin-dialog.warning.title": "錯誤",
+  "plugin-manager.reload-page-dialog.message":
+    "Reloading the page is needed to see any new plugins, but this will clear the undo history.",
+  "plugin-manager.reload-page-dialog.title":
+    "The plugin configuration has changed. Reload the page?",
   "plugin-manager.title": "Fontra 擴充功能：",
   "plugin-manager.warning.fetching-error": "取得擴充功能時發生錯誤。",
   "plugin-manager.warning.not-found": "無法找到擴充功能。",
