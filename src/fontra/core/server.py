@@ -260,8 +260,15 @@ class FontraServer:
         if self.pluginsDirectory is not None:
             pluginsDirectory = self.pluginsDirectory.resolve()
             for p in pluginsDirectory.glob("*/plugin.json"):
-                pluginInfo = json.loads(p.read_text(encoding="utf-8"))
                 pluginDirName = p.parent.parts[-1]
+                try:
+                    pluginInfo = json.loads(p.read_text(encoding="utf-8"))
+                except json.JSONDecodeError as e:
+                    logger.error(
+                        f"error while reading plugin info for {pluginDirName}: {e!r}",
+                    )
+                    continue
+
                 plugins.append(
                     {"address": f"/plugins/{pluginDirName}", "info": pluginInfo}
                 )
