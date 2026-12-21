@@ -4,9 +4,12 @@
 
 ### New features
 
+- [plugins] Expose local plugins with a new web endpoint. This for a future version of the Plugin Manager panel. [PR 2868](https://github.com/fontra/fontra/pull/2868)
+
 ### Improvements
 
-- [editor] Ask the user to reload the page after a change in plugin configuration. [PR 2865](https://github.com/fontra/fontra/pull/2865)
+- [plugins/editor] Ask the user to reload the page after a change in plugin configuration. [PR 2865](https://github.com/fontra/fontra/pull/2865)
+- [plugins] Enable plugins to use the settings-in-URL mehanism. [PR 2867](https://github.com/fontra/fontra/pull/2867)
 
 ### Fixes
 
