@@ -1,6 +1,6 @@
 # Changelog for Fontra
 
-## 2026-12-?? [version 2026.12.1]
+## 2026-12-21 [version 2026.12.1]
 
 ### New features
 
