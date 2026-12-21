@@ -10,6 +10,7 @@
 
 - [plugins/editor] Ask the user to reload the page after a change in plugin configuration. [PR 2865](https://github.com/fontra/fontra/pull/2865)
 - [plugins] Enable plugins to use the settings-in-URL mehanism. [PR 2867](https://github.com/fontra/fontra/pull/2867)
+- [fontra-pak] Shut down the Fontra server when Fontra Pak exits unexpectedly. This prevents orphan processes when the Fontra Pak application crashes. Contributed by Adrien Alais. [Issue 325](https://github.com/fontra/fontra-pak/issues/325), [PR 342](https://github.com/fontra/fontra-pak/pull/342)
 
 ### Fixes
 
