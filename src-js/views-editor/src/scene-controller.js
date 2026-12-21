@@ -54,6 +54,7 @@ import {
   assert,
   commandKeyProperty,
   consolidateCalls,
+  deepCopyObject,
   enumerate,
   getCharFromCodePoint,
   glyphMapToItemList,
@@ -1751,6 +1752,16 @@ export class SceneController {
     }
     return staticGlyphControllers;
   }
+
+  addCustomPersistentSettingsKey(key, defaultValue = null) {
+    customSceneSettingsDefaults[key] = defaultValue;
+    persistentSceneSettings.push({ key });
+    persistentSceneSettingsKeysSet.add(key);
+
+    if (this.sceneSettings[key] === undefined) {
+      this.sceneSettings[key] = defaultValue;
+    }
+  }
 }
 
 class PathConnectDetector {
@@ -1832,12 +1843,15 @@ const persistentSceneSettings = [
   { key: "myGlyphSetSelection" },
 ];
 
-export const persistentSceneSettingsKeys = persistentSceneSettings.map(
-  ({ key }) => key
+export const persistentSceneSettingsKeysSet = new Set(
+  persistentSceneSettings.map(({ key }) => key)
 );
+
+const customSceneSettingsDefaults = {};
 
 function getSceneSettingsDefaults() {
   return {
+    ...deepCopyObject(customSceneSettingsDefaults),
     text: "",
     align: "center",
     textSize: 0, // dynamic: derives from viewBox, sets viewBox
