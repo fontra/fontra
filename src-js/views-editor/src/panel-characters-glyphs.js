@@ -436,7 +436,7 @@ export default class CharactersGlyphsPanel extends Panel {
     const positionedLines = this.sceneSettings.positionedLines;
 
     if (
-      !lineIndex === undefined ||
+      lineIndex === undefined ||
       !charLines[lineIndex] ||
       !positionedLines[lineIndex]
     ) {
