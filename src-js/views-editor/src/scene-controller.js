@@ -125,6 +125,7 @@ export class SceneController {
     this.selectedTool = undefined;
     this._currentGlyphChangeListeners = [];
     this.contextMenuState = {};
+    this._lastViewInfo = undefined;
 
     this.shaperController = new ShaperController(
       fontController,
@@ -379,10 +380,12 @@ export class SceneController {
   }
 
   async updateSceneSettingsFromViewInfo(viewInfo) {
+    this._lastViewInfo = viewInfo;
     const defaultSettings = getSceneSettingsDefaults();
+    const settingsInfo = [...persistentSceneSettings]; // make a copy so we don't get surprised by mutations
     const sceneSettings = this.sceneSettings;
 
-    for (let { key, infoKey, waitKeyBefore, waitKeyAfter } of persistentSceneSettings) {
+    for (let { key, infoKey, waitKeyBefore, waitKeyAfter } of settingsInfo) {
       if (!infoKey) {
         infoKey = key;
       }
@@ -1759,7 +1762,7 @@ export class SceneController {
     persistentSceneSettingsKeysSet.add(key);
 
     if (this.sceneSettings[key] === undefined) {
-      this.sceneSettings[key] = defaultValue;
+      this.sceneSettings[key] = this._lastViewInfo?.[key] ?? defaultValue;
     }
   }
 }
