@@ -247,9 +247,18 @@ class FontraServer:
             ),
             "Project manager": self.projectManager.__class__.__name__,
         }
+
+        filesystemBackends = "\n".join(
+            f".{ep.name} ({ep.value})"
+            for ep in sorted(entry_points(group="fontra.filesystem.backends"))
+        )
+        if filesystemBackends:
+            serverInfo["Filesystem backends"] = filesystemBackends
+
         extensions = sorted(getattr(self.projectManager, "extensions", ()))
         if extensions:
             serverInfo["Supported file extensions"] = ", ".join(extensions)
+
         return web.Response(
             text=json.dumps(serverInfo), content_type="application/json"
         )
