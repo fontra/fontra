@@ -2172,7 +2172,7 @@ function getSourceCompareFunc(locationProperty, axisNames) {
       const valueA = locA[axisName];
       const valueB = locB[axisName];
       if (valueA !== valueB) {
-        return valueA < valueB ? -1 : 0;
+        return valueA < valueB ? -1 : 1;
       }
     }
     return 0;
