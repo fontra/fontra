@@ -14,6 +14,10 @@ addStyleSheet(`
   .fontra-ui-server-info-panel-header {
     font-weight: bold;
   }
+
+  .fontra-ui-server-info-panel-plain {
+    white-space: pre;
+  }
   `);
 
 export class ServerInfoPanel extends MultiPanelBasePanel {
