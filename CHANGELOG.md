@@ -8,7 +8,7 @@
 
 ### Fixes
 
-- [editor/sources panel] Fix the default sorting of sources, both in the "Sources" font info panel, and in the "Glyph sources" list in the designspace navigation panel in the glyph editor. [PR](https://github.com/fontra/fontra/pull/2870)
+- [editor/sources panel] Fix the default sorting of sources, both in the "Sources" font info panel, and in the "Glyph sources" list in the designspace navigation panel in the glyph editor. [PR 2870](https://github.com/fontra/fontra/pull/2870)
 - [plugins] Fix custom scene settings key behavior. [PR 2869](https://github.com/fontra/fontra/pull/2869)
 
 ## 2026-12-21 [version 2026.12.1]
