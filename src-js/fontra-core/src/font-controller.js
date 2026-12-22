@@ -216,7 +216,7 @@ export class FontController {
           continue;
         }
 
-        return valueA < valueB ? -1 : 0;
+        return valueA < valueB ? -1 : 1;
       }
       return 0;
     };
