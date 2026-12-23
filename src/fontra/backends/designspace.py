@@ -934,7 +934,7 @@ class DesignspaceBackend(WatchableBackend, WritableBaseBackend):
         assert not self.dsSources
         assert not self.dsDoc.sources
         sourceIdentifier = makeDSSourceIdentifier(self.dsDoc, 0, None)
-        ufoLayer = self._createUFO(sourceName, sourceIdentifier)
+        ufoLayer = self._createUFO(sourceName, sourceIdentifier, isDefault=True)
 
         assert os.path.isdir(ufoLayer.path)
 
@@ -1081,7 +1081,9 @@ class DesignspaceBackend(WatchableBackend, WritableBaseBackend):
 
         return poleDSSource
 
-    def _createUFO(self, sourceName: str, sourceIdentifier: str) -> UFOLayer:
+    def _createUFO(
+        self, sourceName: str, sourceIdentifier: str, isDefault: bool = False
+    ) -> UFOLayer:
         dsFileName = pathlib.Path(self.dsDoc.path).stem
         sourceName = sourceName.replace("/", "-")
         suggestedUFOFileName = f"{dsFileName}_{sourceName}"
@@ -1090,7 +1092,11 @@ class DesignspaceBackend(WatchableBackend, WritableBaseBackend):
 
         writer = self.ufoManager.getWriter(ufoPath)  # this creates the UFO
         info = UFOFontInfo()
-        for infoAttr in ufoFontInfoAttributes:
+        infoAttrs = list(ufoFontInfoAttributes)
+        if isDefault:
+            # Font info may have been set before there was a UFO to write it to
+            infoAttrs += ufoInfoAttributesToRoundTripFamilyLevel
+        for infoAttr in infoAttrs:
             value = getattr(self.defaultFontInfo, infoAttr, None)
             if value is not None:
                 setattr(info, infoAttr, value)
@@ -1198,7 +1204,7 @@ class DesignspaceBackend(WatchableBackend, WritableBaseBackend):
         for infoAttr in ufoInfoAttributesToRoundTripFamilyLevel:
             value = getattr(ufoInfo, infoAttr, None)
             if value is not None:
-                customData[infoAttr] = value
+                customData[infoAttr] = deepcopy(value)
 
         if customData:
             info["customData"] = customData
@@ -1216,7 +1222,18 @@ class DesignspaceBackend(WatchableBackend, WritableBaseBackend):
         for infoAttr in ufoInfoAttributesToRoundTripFamilyLevel:
             infoDict[infoAttr] = fontInfo.customData.get(infoAttr)
 
-        self._updateGlobalFontInfo(infoDict)
+        # Only write what was changed, so that values that differ between the
+        # UFOs are not overwritten by those of the default source
+        changedInfoDict = {}
+        for infoAttr, value in infoDict.items():
+            oldValue = getattr(self.defaultFontInfo, infoAttr, None)
+            # None and "" both mean: not set
+            if (None if value == "" else value) != (
+                None if oldValue == "" else oldValue
+            ):
+                changedInfoDict[infoAttr] = deepcopy(value)
+
+        self._updateGlobalFontInfo(changedInfoDict)
 
     async def getAxes(self) -> Axes:
         return Axes(axes=deepcopy(self.axes), mappings=deepcopy(self.axisMappings))
@@ -1308,7 +1325,11 @@ class DesignspaceBackend(WatchableBackend, WritableBaseBackend):
             else:
                 if not fontSource.isSparse:
                     # Create a whole new UFO
-                    ufoLayer = self._createUFO(fontSource.name, sourceIdentifier)
+                    ufoLayer = self._createUFO(
+                        fontSource.name,
+                        sourceIdentifier,
+                        isDefault=denseSourceLocation == self.defaultLocation,
+                    )
                 else:
                     # Create a new layer in the appropriate existing UFO
                     poleDSSource = self._findDSSourceForSparseSource(
@@ -1376,7 +1397,6 @@ class DesignspaceBackend(WatchableBackend, WritableBaseBackend):
         self._updateGlobalFontInfo({"unitsPerEm": value})
 
     def _updateGlobalFontInfo(self, infoDict: dict) -> None:
-        _updateFontInfoFromDict(self.defaultFontInfo, infoDict)
         ufoPaths = sorted(set(self.ufoLayers.iterAttrs("path")))
         for ufoPath in ufoPaths:
             writer = self.ufoManager.getWriter(ufoPath)
@@ -1385,6 +1405,8 @@ class DesignspaceBackend(WatchableBackend, WritableBaseBackend):
             _updateFontInfoFromDict(info, infoDict)
             writer.writeInfo(info)
             self.fileWatcherIgnoreNextChange(os.path.join(ufoPath, FONTINFO_FILENAME))
+        # Update the cache last: if writing fails, the change is still pending
+        _updateFontInfoFromDict(self.defaultFontInfo, infoDict)
 
     async def getKerning(self) -> dict[str, Kerning]:
         groups: dict[str, list[str]] = {}

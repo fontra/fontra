@@ -8,7 +8,7 @@ from dataclasses import asdict, replace
 import pytest
 from fontTools.designspaceLib import DesignSpaceDocument
 from fontTools.misc import plistlib
-from fontTools.ufoLib import UFOReaderWriter
+from fontTools.ufoLib import UFOLibError, UFOReaderWriter
 
 from fontra.backends import getFileSystemBackend, newFileSystemBackend
 from fontra.backends.copy import copyFont
@@ -1217,6 +1217,101 @@ async def test_putFontInfoCustomData(writableTestFont):
     reopenedBackend = getFileSystemBackend(writableTestFont.path)
     reopenedInfo = await reopenedBackend.getFontInfo()
     assert reopenedInfo.customData == info.customData
+
+
+async def test_putFontInfo_keeps_unchanged_source_values_issue_2791(writableTestFont):
+    defaultPath = writableTestFont.defaultDSSource.layer.path
+    otherPath = next(
+        dsSource.layer.path
+        for dsSource in writableTestFont.dsSources
+        if not dsSource.isSparse and dsSource.layer.path != defaultPath
+    )
+
+    for path, weightClass in [(defaultPath, 400), (otherPath, 700)]:
+        writer = UFOReaderWriter(path)
+        ufoInfo = UFOFontInfo()
+        writer.readInfo(ufoInfo)
+        ufoInfo.openTypeOS2WeightClass = weightClass
+        ufoInfo.openTypeOS2Selection = [] if path == defaultPath else [8]
+        writer.writeInfo(ufoInfo)
+
+    info = await writableTestFont.getFontInfo()
+    info.description = "Some description"
+    async with aclosing(writableTestFont):
+        await writableTestFont.putFontInfo(info)
+
+    ufoInfo = UFOFontInfo()
+    UFOReaderWriter(otherPath).readInfo(ufoInfo)
+
+    assert ufoInfo.openTypeNameDescription == "Some description"
+    assert ufoInfo.openTypeOS2WeightClass == 700
+    assert ufoInfo.openTypeOS2Selection == [8]
+
+
+async def test_putFontInfo_value_modified_in_place(writableTestFont):
+    info = await writableTestFont.getFontInfo()
+    info.customData["openTypeOS2Selection"] = [7]
+    async with aclosing(writableTestFont):
+        await writableTestFont.putFontInfo(info)
+        info.customData["openTypeOS2Selection"].append(8)
+        await writableTestFont.putFontInfo(info)
+
+    reopenedBackend = getFileSystemBackend(writableTestFont.path)
+    reopenedInfo = await reopenedBackend.getFontInfo()
+    assert reopenedInfo.customData["openTypeOS2Selection"] == [7, 8]
+
+
+async def test_putFontInfoCustomData_before_first_source(tmpdir):
+    destPath = pathlib.Path(tmpdir) / "Test.designspace"
+    info = FontInfo(
+        familyName="Testing",
+        customData={"openTypeOS2WeightClass": 400},
+    )
+    axis = FontAxis(
+        name="Weight",
+        label="Weight",
+        tag="wght",
+        minValue=400,
+        defaultValue=400,
+        maxValue=700,
+    )
+    font = newFileSystemBackend(destPath)
+    async with aclosing(font):
+        await font.putFontInfo(info)
+        await font.putAxes(Axes(axes=[axis]))
+        await font.putSources(
+            {
+                "a": FontSource(name="Regular"),
+                "b": FontSource(name="Bold", location={"Weight": 700}),
+            }
+        )
+        await font.putFontInfo(info)
+
+    reopenedBackend = getFileSystemBackend(destPath)
+    reopenedInfo = await reopenedBackend.getFontInfo()
+    assert reopenedInfo.customData == info.customData
+
+    # The value belongs to the default source, don't copy it to the others
+    boldInfo = UFOFontInfo()
+    UFOReaderWriter(destPath.parent / "Test_Bold.ufo").readInfo(boldInfo)
+    assert boldInfo.familyName == "Testing"
+    assert not hasattr(boldInfo, "openTypeOS2WeightClass")
+
+
+async def test_putFontInfo_after_failed_write(writableTestFont):
+    info = await writableTestFont.getFontInfo()
+    info.description = "Some description"
+    info.customData["openTypeOS2WeightClass"] = "not a number"
+    async with aclosing(writableTestFont):
+        with pytest.raises(UFOLibError):
+            await writableTestFont.putFontInfo(info)
+
+        del info.customData["openTypeOS2WeightClass"]
+        await writableTestFont.putFontInfo(info)
+
+    reopenedBackend = getFileSystemBackend(writableTestFont.path)
+    reopenedInfo = await reopenedBackend.getFontInfo()
+    assert reopenedInfo.description == "Some description"
 
 
 async def test_putFontInfoDeleteDescription(writableTestFont):

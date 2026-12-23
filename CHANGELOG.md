@@ -8,6 +8,7 @@
 
 ### Fixes
 
+- [designspace backend] When font info is edited, only write the changed values to the UFOs, so values that differ between sources are no longer overwritten with those of the default source. [Issue 2791](https://github.com/fontra/fontra/issues/2791)
 - [editor/sources panel] Fix the default sorting of sources, both in the "Sources" font info panel, and in the "Glyph sources" list in the designspace navigation panel in the glyph editor. [PR 2870](https://github.com/fontra/fontra/pull/2870)
 - [plugins] Fix custom scene settings key behavior. [PR 2869](https://github.com/fontra/fontra/pull/2869)
 
